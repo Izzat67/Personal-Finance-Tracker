@@ -8,7 +8,7 @@ import { MonthPicker } from '../components/MonthPicker'
 import { useDelete } from '../components/useDelete'
 import { useSave } from '../components/useSave'
 import { Empty, Field, FormActions, Modal, Money, PageHeader, Query } from '../components/ui'
-import { currentMonth, monthName } from '../lib/format'
+import { currentMonth, monthName, trimDecimal } from '../lib/format'
 import { budgetSchema } from '../lib/schemas'
 
 function BudgetForm({
@@ -26,7 +26,7 @@ function BudgetForm({
     resolver: zodResolver(budgetSchema),
     defaultValues: {
       category: String(budget?.category ?? ''),
-      amount: budget ? String(Number(budget.amount)) : '',
+      amount: budget ? trimDecimal(budget.amount) : '',
     },
   })
   const { save, busy, error } = useSave(form, 'budgets', budget?.id, onClose)

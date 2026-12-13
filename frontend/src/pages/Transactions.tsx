@@ -45,7 +45,10 @@ export function Transactions() {
   // Deleting the only row on the last page leaves a page that no longer exists.
   const pageGone = page > 1 && (transactions.error as { status?: number } | null)?.status === 404
   useEffect(() => {
-    if (pageGone) setParams({}, { replace: true })
+    if (!pageGone) return
+    const next = new URLSearchParams(window.location.search)
+    next.delete('page')
+    setParams(next, { replace: true })
   }, [pageGone, setParams])
 
   async function exportCsv() {

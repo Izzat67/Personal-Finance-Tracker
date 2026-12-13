@@ -7,7 +7,7 @@ import type { Account } from '../api/types'
 import { useDelete } from '../components/useDelete'
 import { useSave } from '../components/useSave'
 import { Empty, Field, FormActions, Modal, Money, PageHeader, Query } from '../components/ui'
-import { ACCOUNT_TYPES } from '../lib/format'
+import { ACCOUNT_TYPES, trimDecimal } from '../lib/format'
 import { accountSchema } from '../lib/schemas'
 
 function AccountForm({ account, onClose }: { account?: Account; onClose: () => void }) {
@@ -16,7 +16,7 @@ function AccountForm({ account, onClose }: { account?: Account; onClose: () => v
     defaultValues: {
       name: account?.name ?? '',
       type: account?.type ?? 'bank',
-      opening_balance: account ? String(Number(account.opening_balance)) : '0',
+      opening_balance: account ? trimDecimal(account.opening_balance) : '0',
     },
   })
   const { save, busy, error } = useSave(form, 'accounts', account?.id, onClose)
@@ -64,6 +64,11 @@ export function Accounts() {
           Add account
         </button>
       </PageHeader>
+      {write.error && (
+        <p role="alert" className="mb-3 text-sm text-red">
+          {write.error.message}
+        </p>
+      )}
 
       <Query query={accounts}>
         {(rows) => {

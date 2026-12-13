@@ -57,6 +57,8 @@ def test_trend_fills_empty_months(march):
         "/api/reports/trend/?end=2026-03&months=99",
         "/api/reports/trend/?end=2026-03&months=x",
         "/api/budgets/?month=march",
+        "/api/reports/summary/?month=9999-12",
+        "/api/reports/trend/?end=0001-01",
     ],
 )
 def test_bad_parameters_are_400(alice, url):

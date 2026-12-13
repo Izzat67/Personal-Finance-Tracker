@@ -5,7 +5,7 @@ import { useAccounts, useCategories } from '../api/hooks'
 import type { Account, Category, Transaction } from '../api/types'
 import { useSave } from '../components/useSave'
 import { Field, FormActions, Modal, Query } from '../components/ui'
-import { today } from '../lib/format'
+import { today, trimDecimal } from '../lib/format'
 import { transactionSchema } from '../lib/schemas'
 
 interface Props {
@@ -26,7 +26,7 @@ function Fields({
     resolver: zodResolver(transactionSchema),
     defaultValues: {
       type: transaction?.type ?? 'expense',
-      amount: transaction ? String(Number(transaction.amount)) : '',
+      amount: transaction ? trimDecimal(transaction.amount) : '',
       date: transaction?.date ?? today(),
       account: String(transaction?.account ?? usableAccounts[0]?.id ?? ''),
       category: String(transaction?.category ?? ''),

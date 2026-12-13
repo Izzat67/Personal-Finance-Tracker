@@ -226,6 +226,8 @@ _Status: built. Totals checked in a browser against hand-added figures. Spending
 - **Phase check:** numbers on the dashboard match `/api/reports/*` and a hand-computed fixture month. A new user with no data sees the empty states, not broken charts.
 
 ### Phase 4: README and polish
+
+_Status: built. Install, tests and build verified from a fresh clone. CI has not run yet, since nothing is pushed._
 - README sections:
   - prerequisites (Python 3.12 + uv, Node 20+)
   - Auth0 setup: create a SPA application (callback, logout and web origin = `http://localhost:5173`) and an API (identifier = audience, RS256, refresh-token rotation on), then copy the values into both `.env` files

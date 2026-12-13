@@ -94,6 +94,11 @@ export function Categories() {
           Add category
         </button>
       </PageHeader>
+      {write.error && (
+        <p role="alert" className="mb-3 text-sm text-red">
+          {write.error.message}
+        </p>
+      )}
 
       <Query query={categories}>
         {(rows) => (

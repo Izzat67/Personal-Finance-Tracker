@@ -26,9 +26,12 @@ from .serializers import (
 
 def parse_month(value: str | None, field: str = "month"):
     try:
-        return datetime.strptime(value or "", "%Y-%m").date()
+        month = datetime.strptime(value or "", "%Y-%m").date()
+        if 1900 <= month.year <= 9000:  # keeps month arithmetic inside what dates can hold
+            return month
     except ValueError:
-        raise ValidationError({field: "Use the format YYYY-MM."}) from None
+        pass
+    raise ValidationError({field: "Use the format YYYY-MM."})
 
 
 @api_view(["GET"])

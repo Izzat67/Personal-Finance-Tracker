@@ -39,6 +39,11 @@ function Settings() {
           <option key={code}>{code}</option>
         ))}
       </select>
+      {write.error && (
+        <p role="alert" className="text-xs text-red">
+          Currency not saved.
+        </p>
+      )}
       <button className="link" onClick={toggleTheme}>
         {dark ? 'Light' : 'Dark'}
       </button>

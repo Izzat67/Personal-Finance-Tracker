@@ -1,5 +1,10 @@
 import type { AccountType } from '../api/types'
 
+/** "12.5000" from the API becomes "12.5" in a form, without going through a float. */
+export function trimDecimal(value: string): string {
+  return value.replace(/\.0+$|(\.\d*?)0+$/, '$1')
+}
+
 export function formatMoney(value: string | number, currency: string): string {
   return new Intl.NumberFormat(undefined, { style: 'currency', currency }).format(Number(value))
 }
