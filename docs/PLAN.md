@@ -211,6 +211,8 @@ _Status: built, 63 tests pass. The live check with a real Auth0 token is still o
 - **Phase check:** `uv run pytest` is green and `uv run ruff check` is clean. Live check: curl each endpoint against `runserver` with a real Auth0 test token (Auth0 dashboard → API → Test tab).
 
 ### Phase 2: Frontend pages
+
+_Status: built and checked in a browser with a stand-in for Auth0. A real Auth0 login is still open._
 1. **Scaffold.** Vite React-TS, Tailwind v4 (`@tailwindcss/vite`), React Router, TanStack Query, react-hook-form, zod, @auth0/auth0-react, ESLint/Prettier, Vitest. `.env.example`: `VITE_AUTH0_DOMAIN`, `VITE_AUTH0_CLIENT_ID`, `VITE_AUTH0_AUDIENCE`, `VITE_API_BASE_URL` (default `http://localhost:8000`).
 2. **Auth and API client.** `Auth0Provider` and a `<ProtectedRoute>` that calls `loginWithRedirect` when you aren't logged in. `api/client.ts` wraps fetch: `getAccessTokenSilently()` → `Authorization` header, then parses errors into a typed `ApiError`. Hand-written response types in `api/types.ts`.
 3. **Shell.** Mobile-first layout: bottom nav on narrow screens, sidebar from `md` up. Dark mode toggle (a Tailwind `class` variant, saved in localStorage, defaulting to `prefers-color-scheme`). Shared `<Loading>`, `<Empty>`, `<ErrorState retry>`, `<Money>` and `<ConfirmDialog>`.

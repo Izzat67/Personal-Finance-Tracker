@@ -1,0 +1,76 @@
+@import 'tailwindcss';
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* Warm paper and ink, one green, one red. Both themes share these names. */
+:root {
+  --paper: #f5f2ea;
+  --sheet: #fbf9f4;
+  --ink: #1d1b16;
+  --faded: #6a655a;
+  --rule: #d8d2c2;
+  --green: #1f5c46;
+  --red: #a4361f;
+  --amber: #9a6a0a;
+  color-scheme: light;
+}
+
+.dark {
+  --paper: #161512;
+  --sheet: #1e1d19;
+  --ink: #e9e5d9;
+  --faded: #9e988a;
+  --rule: #38352d;
+  --green: #6fbf9d;
+  --red: #e58a72;
+  --amber: #d5a94c;
+  color-scheme: dark;
+}
+
+@theme inline {
+  --color-paper: var(--paper);
+  --color-sheet: var(--sheet);
+  --color-ink: var(--ink);
+  --color-faded: var(--faded);
+  --color-rule: var(--rule);
+  --color-green: var(--green);
+  --color-red: var(--red);
+  --color-amber: var(--amber);
+  --font-sans: 'IBM Plex Sans', system-ui, sans-serif;
+  --font-serif: 'Source Serif 4', Georgia, serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, monospace;
+}
+
+body {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-sans);
+}
+
+/* Controls share one look, so forms need no per-field classes. */
+@layer components {
+  .input {
+    @apply w-full min-w-0 border border-rule bg-sheet px-2.5 py-2 text-base text-ink md:text-sm;
+  }
+  .btn {
+    @apply inline-flex cursor-pointer items-center justify-center border border-ink px-3.5 py-2 text-sm font-medium hover:bg-ink hover:text-paper disabled:cursor-default disabled:opacity-40;
+  }
+  .btn-primary {
+    @apply bg-ink text-paper hover:opacity-85;
+  }
+  .link {
+    @apply cursor-pointer text-sm underline decoration-rule underline-offset-4 hover:decoration-ink;
+  }
+  .label {
+    @apply mb-1 block text-xs font-medium text-faded;
+  }
+}
+
+:focus-visible {
+  outline: 2px solid var(--green);
+  outline-offset: 2px;
+}
+
+dialog::backdrop {
+  background: rgb(20 18 14 / 0.55);
+}
