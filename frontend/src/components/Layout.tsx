@@ -4,6 +4,7 @@ import { NavLink, Outlet } from 'react-router'
 import { useProfile, useWrite } from '../api/hooks'
 
 const LINKS = [
+  ['/', 'Overview'],
   ['/transactions', 'Transactions'],
   ['/budgets', 'Budgets'],
   ['/accounts', 'Accounts'],
@@ -61,6 +62,7 @@ export function Layout() {
             <NavLink
               key={to}
               to={to}
+              end
               className={({ isActive }) =>
                 `py-3 text-center text-xs md:py-1 md:text-left md:text-sm ${
                   isActive

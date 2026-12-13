@@ -1,6 +1,16 @@
 import { keepPreviousData, useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { useApi } from './context'
-import type { Account, Budget, Category, Page, Profile, Transaction } from './types'
+import type {
+  Account,
+  Budget,
+  Category,
+  CategoryTotal,
+  Page,
+  Profile,
+  Summary,
+  Transaction,
+  TrendPoint,
+} from './types'
 
 export function useProfile() {
   const api = useApi()
@@ -31,6 +41,30 @@ export function useBudgets(month: string) {
   return useQuery({
     queryKey: ['budgets', month],
     queryFn: () => api.get<Budget[]>(`/budgets/?month=${month}`),
+  })
+}
+
+export function useSummary(month: string) {
+  const api = useApi()
+  return useQuery({
+    queryKey: ['reports', 'summary', month],
+    queryFn: () => api.get<Summary>(`/reports/summary/?month=${month}`),
+  })
+}
+
+export function useSpending(month: string) {
+  const api = useApi()
+  return useQuery({
+    queryKey: ['reports', 'by-category', month],
+    queryFn: () => api.get<CategoryTotal[]>(`/reports/by-category/?month=${month}`),
+  })
+}
+
+export function useTrend(end: string) {
+  const api = useApi()
+  return useQuery({
+    queryKey: ['reports', 'trend', end],
+    queryFn: () => api.get<TrendPoint[]>(`/reports/trend/?months=6&end=${end}`),
   })
 }
 

@@ -220,6 +220,8 @@ _Status: built and checked in a browser with a stand-in for Auth0. A real Auth0 
 - **Phase check:** `tsc --noEmit`, `eslint`, `vitest` and `vite build` are green. Live check in the browser at 375 px (device toolbar) and 1280 px, light and dark. Log in → create account → add income and expense → balance updates → filter and search → export a CSV that opens with the right rows → set a budget → exceed it → red warning. Stop the backend → error states show with a retry button → restart → retry works.
 
 ### Phase 3: Dashboard charts
+
+_Status: built. Totals checked in a browser against hand-added figures. Spending uses horizontal bars._
 - Dashboard page: three stat tiles (income, expenses, net savings with sign colour), a spending-by-category donut or bar (Recharts, top 6 plus "Other"), and a 6-month income vs expense grouped bar chart. Each widget has its own loading, empty and error states. Colours come from CSS variables so dark mode works.
 - **Phase check:** numbers on the dashboard match `/api/reports/*` and a hand-computed fixture month. A new user with no data sees the empty states, not broken charts.
 

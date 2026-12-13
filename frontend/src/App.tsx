@@ -3,13 +3,14 @@ import { Layout } from './components/Layout'
 import { Accounts } from './pages/Accounts'
 import { Budgets } from './pages/Budgets'
 import { Categories } from './pages/Categories'
+import { Dashboard } from './pages/Dashboard'
 import { Transactions } from './pages/Transactions'
 
 export default function App() {
   return (
     <Routes>
       <Route element={<Layout />}>
-        <Route index element={<Navigate to="/transactions" replace />} />
+        <Route index element={<Dashboard />} />
         <Route path="transactions" element={<Transactions />} />
         <Route path="budgets" element={<Budgets />} />
         <Route path="accounts" element={<Accounts />} />
