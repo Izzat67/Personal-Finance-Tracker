@@ -1,0 +1,82 @@
+@import 'tailwindcss';
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* White, navy and one blue. Red and amber appear only as warnings. */
+:root {
+  --paper: #ffffff;
+  --sheet: #ffffff;
+  --ink: #102a43;
+  --faded: #52667a;
+  --rule: #dde5ee;
+  --tint: #f3f6fa;
+  --blue: #1f5fbf;
+  --red: #b42318;
+  --amber: #9a6a00;
+  --on-fill: #ffffff;
+  color-scheme: light;
+}
+
+.dark {
+  --paper: #0f1723;
+  --sheet: #172233;
+  --ink: #e8eef6;
+  --faded: #93a5b8;
+  --rule: #26364a;
+  --tint: #172233;
+  --blue: #6ea8ff;
+  --red: #ff8a80;
+  --amber: #e0b050;
+  --on-fill: #0f1723;
+  color-scheme: dark;
+}
+
+@theme inline {
+  --color-paper: var(--paper);
+  --color-sheet: var(--sheet);
+  --color-ink: var(--ink);
+  --color-faded: var(--faded);
+  --color-rule: var(--rule);
+  --color-tint: var(--tint);
+  --color-blue: var(--blue);
+  --color-red: var(--red);
+  --color-amber: var(--amber);
+  --color-on-fill: var(--on-fill);
+  --font-sans: 'IBM Plex Sans', system-ui, sans-serif;
+  --font-serif: 'Source Serif 4', Georgia, serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, monospace;
+}
+
+body {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-sans);
+}
+
+/* Controls share one look, so forms need no per-field classes. */
+@layer components {
+  .input {
+    @apply w-full min-w-0 rounded-lg border border-rule bg-sheet px-2.5 py-2 text-base text-ink md:text-sm;
+  }
+  .btn {
+    @apply inline-flex cursor-pointer items-center justify-center rounded-lg border border-blue px-3.5 py-2 text-sm font-medium text-blue hover:bg-tint disabled:cursor-default disabled:opacity-40;
+  }
+  .btn-primary {
+    @apply bg-blue text-on-fill hover:bg-blue hover:opacity-85;
+  }
+  .link {
+    @apply cursor-pointer text-sm text-blue underline decoration-rule underline-offset-4 hover:decoration-blue;
+  }
+  .label {
+    @apply mb-1 block text-xs font-medium text-faded;
+  }
+}
+
+:focus-visible {
+  outline: 2px solid var(--blue);
+  outline-offset: 2px;
+}
+
+dialog::backdrop {
+  background: rgb(20 18 14 / 0.55);
+}
