@@ -195,6 +195,9 @@ Each phase ends in a check that runs. A phase doesn't start until the previous o
 - **Check:** `uv run python -c "import django, rest_framework, jwt"` succeeds.
 
 ### Phase 1: Backend (models, API, auth)
+
+_Status: built, 63 tests pass. The live check with a real Auth0 token is still open._
+
 1. **Scaffold and settings.** `config/` project and `finance` app. Settings read env vars from `backend/.env`: `DJANGO_SECRET_KEY`, `DEBUG`, `CORS_ALLOWED_ORIGINS` (default `http://localhost:5173`), `AUTH0_DOMAIN`, `AUTH0_AUDIENCE`. SQLite at `backend/db.sqlite3`. Plus `.env.example` and the health endpoint.
    *Check:* `/api/health/` returns 200.
 2. **Auth.** `finance/auth.py` has `Auth0JWTAuthentication`. It reads the bearer token, gets the signing key from a module-level `PyJWKClient` (cached), and runs `jwt.decode(algorithms=["RS256"], audience, issuer=f"https://{domain}/")`. It then does `get_or_create` on the Profile and User by `sub`. Default permission is `IsAuthenticated`.
