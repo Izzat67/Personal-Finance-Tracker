@@ -109,7 +109,6 @@ The backend tests cover token checking, one user being unable to reach another's
 ```
 backend/    Django project (config/), app (finance/), tests/
 frontend/   Vite + React app
-docs/       PLAN.md, the design and the optional later phases
 ```
 
 To back up your data, copy `backend/db.sqlite3` while the server is stopped.
