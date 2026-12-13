@@ -221,7 +221,7 @@ _Status: built and checked in a browser with a stand-in for Auth0. A real Auth0 
 
 ### Phase 3: Dashboard charts
 
-_Status: built. Totals checked in a browser against hand-added figures. Spending uses horizontal bars._
+_Status: built. Totals checked in a browser against hand-added figures. Spending uses horizontal bars. The 6-month trend chart was later removed at the owner's request; its API endpoint remains._
 - Dashboard page: three stat tiles (income, expenses, net savings with sign colour), a spending-by-category donut or bar (Recharts, top 6 plus "Other"), and a 6-month income vs expense grouped bar chart. Each widget has its own loading, empty and error states. Colours come from CSS variables so dark mode works.
 - **Phase check:** numbers on the dashboard match `/api/reports/*` and a hand-computed fixture month. A new user with no data sees the empty states, not broken charts.
 

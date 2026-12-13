@@ -67,7 +67,7 @@ function RequireLogin({ children }: { children: ReactNode }) {
       </Notice>
     )
   }
-  if (!isAuthenticated) return <Notice title="Ledger">Checking your sign-in…</Notice>
+  if (!isAuthenticated) return <Notice title="myMoney">Checking your sign-in…</Notice>
 
   return (
     <QueryClientProvider client={queryClient}>

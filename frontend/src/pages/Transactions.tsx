@@ -184,7 +184,7 @@ export function Transactions() {
                     </p>
                     <p
                       className={`order-2 text-right text-sm md:order-none md:min-w-32 ${
-                        row.type === 'income' ? 'text-green' : ''
+                        row.type === 'income' ? 'text-blue' : ''
                       }`}
                     >
                       <span className="font-mono">{row.type === 'income' ? '+' : '−'}</span>

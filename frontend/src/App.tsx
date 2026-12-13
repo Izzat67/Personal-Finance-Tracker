@@ -4,6 +4,7 @@ import { Accounts } from './pages/Accounts'
 import { Budgets } from './pages/Budgets'
 import { Categories } from './pages/Categories'
 import { Dashboard } from './pages/Dashboard'
+import { Profile } from './pages/Profile'
 import { Transactions } from './pages/Transactions'
 
 export default function App() {
@@ -15,6 +16,7 @@ export default function App() {
         <Route path="budgets" element={<Budgets />} />
         <Route path="accounts" element={<Accounts />} />
         <Route path="categories" element={<Categories />} />
+        <Route path="profile" element={<Profile />} />
         <Route path="*" element={<Navigate to="/" replace />} />
       </Route>
     </Routes>

@@ -41,6 +41,14 @@ export function dayName(date: string): string {
   })
 }
 
+export const ACCOUNT_ICONS: Record<AccountType, string> = {
+  cash: '💵',
+  bank: '🏦',
+  ewallet: '📱',
+  credit_card: '💳',
+  savings: '🐷',
+}
+
 export const ACCOUNT_TYPES: Record<AccountType, string> = {
   cash: 'Cash',
   bank: 'Bank',

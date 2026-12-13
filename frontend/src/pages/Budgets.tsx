@@ -4,7 +4,7 @@ import { useForm } from 'react-hook-form'
 import type { z } from 'zod'
 import { useBudgets, useCategories } from '../api/hooks'
 import type { Budget, Category } from '../api/types'
-import { MonthPicker } from '../components/MonthPicker'
+import { MonthStrip } from '../components/MonthStrip'
 import { useDelete } from '../components/useDelete'
 import { useSave } from '../components/useSave'
 import { Empty, Field, FormActions, Modal, Money, PageHeader, Query } from '../components/ui'
@@ -62,7 +62,7 @@ function BudgetForm({
 }
 
 function Bar({ percent, label }: { percent: number; label: string }) {
-  const colour = percent > 100 ? 'bg-red' : percent >= 80 ? 'bg-amber' : 'bg-green'
+  const colour = percent > 100 ? 'bg-red' : percent >= 80 ? 'bg-amber' : 'bg-blue'
   return (
     <div
       role="progressbar"
@@ -71,9 +71,12 @@ function Bar({ percent, label }: { percent: number; label: string }) {
       aria-valuemax={100}
       aria-valuenow={Math.min(percent, 100)}
       aria-valuetext={`${percent}% used`}
-      className="my-2 h-2 bg-rule"
+      className="my-2 h-2 overflow-hidden rounded-full bg-rule"
     >
-      <div className={`h-full ${colour}`} style={{ width: `${Math.min(percent, 100)}%` }} />
+      <div
+        className={`h-full rounded-full ${colour}`}
+        style={{ width: `${Math.min(percent, 100)}%` }}
+      />
     </div>
   )
 }
@@ -98,7 +101,9 @@ export function Budgets() {
   return (
     <>
       <PageHeader title="Budgets">
-        <MonthPicker month={month} onChange={setMonth} />
+        <button className="btn" onClick={() => setMonth(currentMonth())}>
+          This month
+        </button>
         <button
           className="btn btn-primary"
           disabled={!categories.data || !budgets.data}
@@ -107,6 +112,8 @@ export function Budgets() {
           Set budget
         </button>
       </PageHeader>
+
+      <MonthStrip month={month} onChange={setMonth} />
 
       <Query query={budgets}>
         {(rows) =>

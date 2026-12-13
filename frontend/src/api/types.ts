@@ -67,9 +67,3 @@ export interface CategoryTotal {
   name: string
   total: Money
 }
-
-export interface TrendPoint {
-  month: string
-  income: Money
-  expense: Money
-}

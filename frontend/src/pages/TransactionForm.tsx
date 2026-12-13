@@ -1,8 +1,10 @@
 import { zodResolver } from '@hookform/resolvers/zod'
+import { useState } from 'react'
 import { useForm, useWatch } from 'react-hook-form'
 import type { z } from 'zod'
 import { useAccounts, useCategories } from '../api/hooks'
 import type { Account, Category, Transaction } from '../api/types'
+import { AccountFields } from '../components/AccountFields'
 import { useSave } from '../components/useSave'
 import { Field, FormActions, Modal, Query } from '../components/ui'
 import { today, trimDecimal } from '../lib/format'
@@ -19,16 +21,13 @@ function Fields({
   accounts,
   categories,
 }: Props & { accounts: Account[]; categories: Category[] }) {
-  // Archived choices are hidden, except the one this row already uses.
-  const usableAccounts = accounts.filter((a) => !a.is_archived || a.id === transaction?.account)
-
   const form = useForm<z.infer<typeof transactionSchema>>({
     resolver: zodResolver(transactionSchema),
     defaultValues: {
       type: transaction?.type ?? 'expense',
       amount: transaction ? trimDecimal(transaction.amount) : '',
       date: transaction?.date ?? today(),
-      account: String(transaction?.account ?? usableAccounts[0]?.id ?? ''),
+      account: String(transaction?.account ?? accounts[0]?.id ?? ''),
       category: String(transaction?.category ?? ''),
       note: transaction?.note ?? '',
     },
@@ -40,17 +39,6 @@ function Fields({
     (c) => c.type === type && (!c.is_archived || c.id === transaction?.category),
   )
 
-  if (!usableAccounts.length) {
-    return (
-      <div className="space-y-3 text-sm">
-        <p>Add an account first, on the Accounts page.</p>
-        <button className="btn" onClick={onClose}>
-          Close
-        </button>
-      </div>
-    )
-  }
-
   return (
     <form
       noValidate
@@ -59,12 +47,12 @@ function Fields({
         save({ ...values, account: Number(values.account), category: Number(values.category) }),
       )}
     >
-      <fieldset className="grid grid-cols-2 border border-ink text-sm">
+      <fieldset className="grid grid-cols-2 overflow-hidden rounded-lg border border-blue text-sm">
         <legend className="sr-only">Type</legend>
         {(['expense', 'income'] as const).map((value) => (
           <label
             key={value}
-            className="cursor-pointer py-2 text-center capitalize has-checked:bg-ink has-checked:text-paper has-focus-visible:underline"
+            className="cursor-pointer py-2 text-center capitalize has-checked:bg-blue has-checked:text-on-fill has-focus-visible:underline"
           >
             <input
               type="radio"
@@ -91,7 +79,7 @@ function Fields({
       </div>
       <Field label="Account" error={errors.account?.message}>
         <select className="input" {...form.register('account')}>
-          {usableAccounts.map((a) => (
+          {accounts.map((a) => (
             <option key={a.id} value={a.id}>
               {a.name}
             </option>
@@ -117,6 +105,27 @@ function Fields({
   )
 }
 
+function NoAccount({ onClose }: { onClose: () => void }) {
+  const [adding, setAdding] = useState(false)
+
+  // Saving refreshes the accounts, which swaps this for the transaction fields.
+  if (adding) return <AccountFields onClose={() => setAdding(false)} />
+
+  return (
+    <div className="space-y-4 text-sm">
+      <p>You need an account before you can record a transaction.</p>
+      <div className="flex justify-end gap-2">
+        <button type="button" className="btn" onClick={onClose}>
+          Cancel
+        </button>
+        <button type="button" className="btn btn-primary" onClick={() => setAdding(true)}>
+          Add account
+        </button>
+      </div>
+    </div>
+  )
+}
+
 export function TransactionForm(props: Props) {
   const accounts = useAccounts()
   const categories = useCategories()
@@ -127,13 +136,18 @@ export function TransactionForm(props: Props) {
       onClose={props.onClose}
     >
       <Query query={accounts}>
-        {(accountRows) => (
-          <Query query={categories}>
-            {(categoryRows) => (
-              <Fields {...props} accounts={accountRows} categories={categoryRows} />
-            )}
-          </Query>
-        )}
+        {(accountRows) => {
+          // Archived choices are hidden, except the one this row already uses.
+          const usable = accountRows.filter(
+            (a) => !a.is_archived || a.id === props.transaction?.account,
+          )
+          if (!usable.length) return <NoAccount onClose={props.onClose} />
+          return (
+            <Query query={categories}>
+              {(categoryRows) => <Fields {...props} accounts={usable} categories={categoryRows} />}
+            </Query>
+          )
+        }}
       </Query>
     </Modal>
   )

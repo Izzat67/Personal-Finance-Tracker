@@ -4,7 +4,7 @@ import { formatMoney } from '../lib/format'
 
 export function PageHeader({ title, children }: { title: string; children?: ReactNode }) {
   return (
-    <div className="mb-6 flex flex-wrap items-end justify-between gap-3 border-b-2 border-ink pb-3">
+    <div className="mb-6 flex flex-wrap items-end justify-between gap-3 border-b border-rule pb-3">
       <h1 className="font-serif text-3xl">{title}</h1>
       <div className="flex flex-wrap items-center gap-2">{children}</div>
     </div>
@@ -29,7 +29,11 @@ export function Loading() {
 }
 
 export function Empty({ children }: { children: ReactNode }) {
-  return <p className="border-y border-dashed border-rule py-10 text-sm text-faded">{children}</p>
+  return (
+    <p className="rounded-xl border border-dashed border-rule px-4 py-10 text-sm text-faded">
+      {children}
+    </p>
+  )
 }
 
 export function ErrorState({ error, retry }: { error: Error; retry: () => void }) {
@@ -104,7 +108,7 @@ export function Modal({
         event.preventDefault()
         onClose()
       }}
-      className="m-auto w-[min(26rem,calc(100vw-2rem))] border border-ink bg-paper p-5 text-ink"
+      className="m-auto w-[min(26rem,calc(100vw-2rem))] rounded-2xl border border-rule bg-paper p-5 text-ink"
     >
       <h2 className="mb-4 font-serif text-xl">{title}</h2>
       {children}

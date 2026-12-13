@@ -9,7 +9,6 @@ import type {
   Profile,
   Summary,
   Transaction,
-  TrendPoint,
 } from './types'
 
 export function useProfile() {
@@ -57,14 +56,6 @@ export function useSpending(month: string) {
   return useQuery({
     queryKey: ['reports', 'by-category', month],
     queryFn: () => api.get<CategoryTotal[]>(`/reports/by-category/?month=${month}`),
-  })
-}
-
-export function useTrend(end: string) {
-  const api = useApi()
-  return useQuery({
-    queryKey: ['reports', 'trend', end],
-    queryFn: () => api.get<TrendPoint[]>(`/reports/trend/?months=6&end=${end}`),
   })
 }
 
